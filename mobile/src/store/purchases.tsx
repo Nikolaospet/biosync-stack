@@ -7,7 +7,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { Platform } from "react-native";
+import { AppState, Platform } from "react-native";
 import Constants, { ExecutionEnvironment } from "expo-constants";
 import Purchases, {
   LOG_LEVEL,
@@ -16,7 +16,10 @@ import Purchases, {
   type PurchasesPackage,
 } from "react-native-purchases";
 
+import { evaluateTrial, msUntilTrialEnds, noTrial, type TrialState } from "@/domain/trial";
+
 import { PRO_ENTITLEMENT } from "./entitlements";
+import { loadOrStartTrial } from "./persistence";
 
 /**
  * Why the store might not be usable. Screens surface this so a user is never
@@ -31,7 +34,12 @@ export type StoreStatus =
 
 interface PurchasesContextValue {
   status: StoreStatus;
+  /** Pro features are unlocked — by a paid subscription or the free trial. */
   isPro: boolean;
+  /** A paid subscription is active. */
+  isPaidPro: boolean;
+  /** The free trial, whatever its state. */
+  trial: TrialState;
   /** True once the entitlement state is known, whatever that state is. */
   ready: boolean;
   offering: PurchasesOffering | null;
@@ -68,6 +76,45 @@ export function PurchasesProvider({ children }: { children: ReactNode }) {
   const [offering, setOffering] = useState<PurchasesOffering | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [devPro, setDevPro] = useState(false);
+  const [trialStartedAt, setTrialStartedAt] = useState<number | null>(null);
+  const [trialLoaded, setTrialLoaded] = useState(false);
+  const [now, setNow] = useState(() => Date.now());
+
+  // The trial is local and needs no store, so it works in Expo Go and without
+  // RevenueCat keys.
+  useEffect(() => {
+    let cancelled = false;
+    void loadOrStartTrial().then((startedAt) => {
+      if (cancelled) return;
+      setTrialStartedAt(startedAt);
+      setTrialLoaded(true);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  // Re-check the clock when the app comes back to the foreground, and exactly
+  // when the trial ends if the app is open at that moment.
+  useEffect(() => {
+    const sub = AppState.addEventListener("change", (next) => {
+      if (next === "active") setNow(Date.now());
+    });
+    return () => sub.remove();
+  }, []);
+
+  useEffect(() => {
+    const ms = msUntilTrialEnds(trialStartedAt, now);
+    if (ms == null) return;
+    // setTimeout overflows past ~24.8 days; the trial is far shorter.
+    const timer = setTimeout(() => setNow(Date.now()), ms + 1000);
+    return () => clearTimeout(timer);
+  }, [trialStartedAt, now]);
+
+  const trial = useMemo(
+    () => (trialLoaded ? evaluateTrial(trialStartedAt, now) : noTrial),
+    [trialLoaded, trialStartedAt, now],
+  );
 
   const loadOfferings = useCallback(async () => {
     try {
@@ -171,11 +218,15 @@ export function PurchasesProvider({ children }: { children: ReactNode }) {
     }
   }, [status, loadOfferings]);
 
-  const value = useMemo<PurchasesContextValue>(
-    () => ({
+  const value = useMemo<PurchasesContextValue>(() => {
+    const isPaidPro = isPro || (__DEV__ && devPro);
+    return {
       status,
-      isPro: isPro || (__DEV__ && devPro),
-      ready: status !== "loading",
+      isPro: isPaidPro || trial.active,
+      isPaidPro,
+      trial,
+      // Wait for the trial too, so gated screens never flash a paywall on launch.
+      ready: status !== "loading" && trialLoaded,
       offering,
       packages: offering?.availablePackages ?? [],
       errorMessage,
@@ -183,9 +234,8 @@ export function PurchasesProvider({ children }: { children: ReactNode }) {
       restore,
       refresh,
       devSetPro: __DEV__ ? setDevPro : null,
-    }),
-    [status, isPro, devPro, offering, errorMessage, purchase, restore, refresh],
-  );
+    };
+  }, [status, isPro, devPro, trial, trialLoaded, offering, errorMessage, purchase, restore, refresh]);
 
   return <PurchasesContext.Provider value={value}>{children}</PurchasesContext.Provider>;
 }

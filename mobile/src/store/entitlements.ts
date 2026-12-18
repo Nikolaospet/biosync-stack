@@ -50,6 +50,9 @@ export const gateCopy: Record<Gate, { title: string; description: string }> = {
   },
 };
 
+/** Trial length lives in the domain module; re-exported so gates stay in one place. */
+export { TRIAL_DAYS } from "@/domain/trial";
+
 export const proBenefits = [
   "Unlimited supplements in your cabinet",
   "Full interaction, synergy and overdose analysis",

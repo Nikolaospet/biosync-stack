@@ -20,7 +20,20 @@ const KEYS = {
   rules: "biosync:rules",
   reminders: "biosync:reminders",
   onboarded: "biosync:onboarded",
+  trialStartedAt: "biosync:trialStartedAt",
 } as const;
+
+/**
+ * Returns when the Pro trial started, starting it now on first call.
+ * Stored on device only, so a reinstall starts a new trial — an accepted
+ * trade-off of having no account.
+ */
+export async function loadOrStartTrial(now: number = Date.now()): Promise<number> {
+  const existing = await readJson<number | null>(KEYS.trialStartedAt, null);
+  if (typeof existing === "number" && Number.isFinite(existing)) return existing;
+  await writeJson(KEYS.trialStartedAt, now);
+  return now;
+}
 
 /** Everything the app keeps on device. Nothing here leaves the phone. */
 export interface PersistedState {

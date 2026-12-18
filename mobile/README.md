@@ -79,6 +79,11 @@ RevenueCat, entitlement id `pro`. Gates live in `src/store/entitlements.ts`:
 | Barcode scanning                    | —               | ✅  |
 | Smart reorder (affiliate)           | ✅              | ✅  |
 
+**Free trial.** Every install gets Pro for 7 days from first launch, with no
+account and no card (`src/domain/trial.ts`, started in `store/persistence.ts`).
+When it ends the app falls back to Free; nothing is charged and no data is lost.
+The start time is stored on device, so a reinstall starts a new trial.
+
 Reorder is deliberately free — it is the affiliate revenue line, so gating it
 would cost money rather than make it.
 
