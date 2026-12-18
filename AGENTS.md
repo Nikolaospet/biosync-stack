@@ -1,10 +1,9 @@
-<!-- LOVABLE:BEGIN -->
 > [!IMPORTANT]
-> This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
-> published git history — force pushing, or rebasing/amending/squashing commits
-> that are already pushed — as it rewrites history on Lovable's side and the
-> user will likely lose their project history.
+> This project is developed locally with Claude Code and hosted on GitHub
+> (`Nikolaospet/biosync-stack`). It is no longer connected to Lovable. Expo
+> (EAS) will be connected in a later phase.
 >
-> Commits you push to the connected branch sync back to Lovable and show up in
-> the editor, so keep the branch in a working state.
-<!-- LOVABLE:END -->
+> Avoid rewriting published git history — force pushing, or
+> rebasing/amending/squashing commits that are already pushed — and keep
+> `main` in a working state. Do feature work on its own branch and open a
+> pull request into `main`.
