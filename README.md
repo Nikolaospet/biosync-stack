@@ -7,7 +7,7 @@ The repository holds two applications.
 
 | Path      | What it is                                                        |
 | --------- | ----------------------------------------------------------------- |
-| `src/`    | The original web app — TanStack Start + React + Tailwind (Lovable) |
+| `src/`    | The original web app — TanStack Start + React + Tailwind (started in Lovable) |
 | `mobile/` | The native app — Expo SDK 57 + React Native, built for App Store and Play |
 
 They share no runtime code. The mobile app carries a platform-neutral copy of
@@ -37,9 +37,9 @@ npm i
 npm run dev
 ```
 
-Built with TanStack Start, TypeScript, React and Tailwind CSS. Connected to
-[Lovable](https://lovable.dev); commits pushed to the connected branch sync back
-into the editor.
+Built with TanStack Start, TypeScript, React and Tailwind CSS. Originally
+scaffolded in [Lovable](https://lovable.dev); it is no longer connected, and
+the repo is now developed locally and hosted on GitHub.
 
 ## Privacy
 
