@@ -1,4 +1,4 @@
-import { Text as RNText, StyleSheet, type TextProps, type TextStyle } from "react-native";
+import { Text as RNText, type TextProps, type TextStyle } from "react-native";
 
 import { useResponsive } from "./responsive";
 import { colors, fontSize, fontWeight, tones, type ToneName } from "./theme";
@@ -72,7 +72,7 @@ export function Text({
     <RNText
       allowFontScaling={false}
       {...rest}
-      style={StyleSheet.flatten([
+      style={[
         base,
         {
           fontSize: size,
@@ -83,7 +83,7 @@ export function Text({
         tabular ? { fontVariant: ["tabular-nums"] as TextStyle["fontVariant"] } : null,
         center ? { textAlign: "center" } : null,
         style,
-      ])}
+      ]}
     />
   );
 }
