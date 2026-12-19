@@ -6,6 +6,7 @@ import {
   Cpu,
   Link2,
   Sparkles,
+  BookOpen,
   SlidersHorizontal,
   Sun,
   Timer,
@@ -72,11 +73,14 @@ export default function InsightsScreen() {
         eyebrow="On-device rules engine"
         title="Stack Insights"
         right={
-          <IconButton
-            icon={SlidersHorizontal}
-            label="Rule thresholds"
-            onPress={() => router.push("/rule-settings")}
-          />
+          <>
+            <IconButton icon={BookOpen} label="Supplement library" onPress={() => router.push("/library")} />
+            <IconButton
+              icon={SlidersHorizontal}
+              label="Rule thresholds"
+              onPress={() => router.push("/rule-settings")}
+            />
+          </>
         }
       />
 

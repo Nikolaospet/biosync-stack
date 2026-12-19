@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { useRouter } from "expo-router";
 import { StyleSheet, View } from "react-native";
-import { Bell, CircleHelp, Cloud, CloudOff, Settings2, ShieldCheck, SlidersHorizontal, Sparkles } from "lucide-react-native";
+import { Bell, BookOpen, CircleHelp, Cloud, CloudOff, Settings2, ShieldCheck, SlidersHorizontal, Sparkles } from "lucide-react-native";
 
 import { todayKey } from "@/domain/settings";
 import { timeBlocks, type TimeOfDay } from "@/domain/supplements";
@@ -176,7 +176,8 @@ export default function ProfileScreen() {
           </ListGroup>
 
           <ListGroup>
-            <ListRow first icon={Bell} label="Reminders" value={`${enabledBlocks} a day`} onPress={() => router.push("/reminders")} />
+            <ListRow first icon={BookOpen} label="Supplement library" detail="Lexicon and guides with sources" onPress={() => router.push("/library")} />
+            <ListRow icon={Bell} label="Reminders" value={`${enabledBlocks} a day`} onPress={() => router.push("/reminders")} />
             <ListRow icon={SlidersHorizontal} label="Rule thresholds" onPress={() => router.push("/rule-settings")} />
             <ListRow icon={ShieldCheck} label="Data and privacy" onPress={() => router.push("/settings")} />
             <ListRow icon={CircleHelp} label="Help and feedback" onPress={() => router.push("/settings")} />
