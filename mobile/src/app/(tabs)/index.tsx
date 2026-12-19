@@ -4,6 +4,7 @@ import { StyleSheet, View } from "react-native";
 import { Ban, Bell, Check, ChevronDown, Clock, Croissant, Flame, Plus } from "lucide-react-native";
 
 import { AddSupplementSheet } from "@/features/AddSupplementSheet";
+import { TrialBanner } from "@/features/TrialBanner";
 import { buildBlockStatuses, formatTime, nextBlock } from "@/domain/schedule";
 import { daysOfSupply, type SupplementItem, type TimeOfDay } from "@/domain/supplements";
 import { useStack, useStackStats } from "@/store/stack-store";
@@ -102,6 +103,7 @@ export default function TodayScreen() {
 
       <Screen>
         <Stack gap={space.md}>
+          <TrialBanner />
           {items.length === 0 ? (
             <EmptyState
               icon={Plus}

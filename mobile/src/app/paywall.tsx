@@ -28,7 +28,8 @@ const TERMS_URL = "https://alkelabs.com/biosync/terms";
 const PRIVACY_URL = "https://alkelabs.com/biosync/privacy";
 
 export default function PaywallScreen() {
-  const { status, isPro, packages, purchase, restore, errorMessage, devSetPro } = usePurchases();
+  const { status, isPaidPro, trial, packages, purchase, restore, errorMessage, devSetPro } =
+    usePurchases();
   const router = useRouter();
   const toast = useToast();
   const insets = useSafeAreaInsets();
@@ -108,7 +109,30 @@ export default function PaywallScreen() {
             ))}
           </Stack>
 
-          {isPro ? (
+          {!isPaidPro && trial.active ? (
+            <Card tone="emerald" style={styles.state}>
+              <Text variant="body" weight="semibold" tone="emerald" center>
+                Free trial · {trial.daysLeft} {trial.daysLeft === 1 ? "day" : "days"} left
+              </Text>
+              <Text variant="micro" tone="muted" center style={styles.stateCopy}>
+                Everything in Pro is unlocked until{" "}
+                {trial.endsAt?.toLocaleDateString(undefined, { day: "numeric", month: "long" })}.
+                Nothing is charged when it ends — you go back to Free unless you subscribe.
+              </Text>
+            </Card>
+          ) : !isPaidPro && trial.expired ? (
+            <Card tone="amber" style={styles.state}>
+              <Text variant="body" weight="semibold" tone="amber" center>
+                Your free trial has ended
+              </Text>
+              <Text variant="micro" tone="muted" center style={styles.stateCopy}>
+                Your cabinet and history are all still here. Subscribe to keep the full
+                interaction engine, scanning and an unlimited cabinet.
+              </Text>
+            </Card>
+          ) : null}
+
+          {isPaidPro ? (
             <Card tone="emerald" style={styles.state}>
               <Text variant="title" tone="emerald" center>
                 Pro is active
@@ -171,7 +195,7 @@ export default function PaywallScreen() {
               </Stack>
 
               <Button
-                label={selected ? "Start with Pro" : "Unavailable"}
+                label={selected ? (trial.active ? "Keep Pro after the trial" : "Start with Pro") : "Unavailable"}
                 size="lg"
                 fullWidth
                 loading={busy}
