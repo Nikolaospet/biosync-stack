@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "BioSync Stack",
-    "slug": "biosync-stack",
+    "slug": "biosync",
     "version": "1.0.0",
     "scheme": "biosync",
     "orientation": "default",
@@ -9,7 +9,9 @@
     "userInterfaceStyle": "dark",
     "backgroundColor": "#0B0F17",
     "primaryColor": "#10B981",
-    "assetBundlePatterns": ["**/*"],
+    "assetBundlePatterns": [
+      "**/*"
+    ],
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.alkelabs.biosyncstack",
@@ -35,7 +37,9 @@
         "android.permission.VIBRATE",
         "com.android.vending.BILLING"
       ],
-      "blockedPermissions": ["android.permission.RECORD_AUDIO"]
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png",
@@ -72,6 +76,13 @@
     ],
     "experiments": {
       "typedRoutes": true
-    }
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "c108823f-b4d8-42ed-b9d4-fb452c5943d4"
+      }
+    },
+    "owner": "nikospet67"
   }
 }
