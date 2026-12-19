@@ -2,12 +2,27 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { AppState } from "react-native";
 
 import { useStack } from "@/store/stack-store";
-import {
-  getPermissionState,
-  requestPermission,
-  syncScheduledNotifications,
-  type PermissionState,
-} from "./scheduler";
+import Constants, { ExecutionEnvironment } from "expo-constants";
+import { Platform } from "react-native";
+
+import type { PermissionState } from "./scheduler";
+
+/**
+ * Android Expo Go throws when expo-notifications is imported (removed in SDK
+ * 53), so there the scheduler is never loaded and reminders report
+ * "unsupported". Development and store builds load it normally.
+ */
+const unsupported =
+  Platform.OS === "android" && Constants.executionEnvironment === ExecutionEnvironment.StoreClient;
+const scheduler: typeof import("./scheduler") | null = unsupported ? null : require("./scheduler");
+
+const getPermissionState = async (): Promise<PermissionState> =>
+  scheduler ? scheduler.getPermissionState() : "unsupported";
+const requestPermission = async (): Promise<PermissionState> =>
+  scheduler ? scheduler.requestPermission() : "unsupported";
+const syncScheduledNotifications: typeof import("./scheduler").syncScheduledNotifications = async (...args) => {
+  if (scheduler) await scheduler.syncScheduledNotifications(...args);
+};
 
 /** Debounce so rapid dose toggles do not thrash the OS scheduler. */
 const SYNC_DELAY_MS = 1200;

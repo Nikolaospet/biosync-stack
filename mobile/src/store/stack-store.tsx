@@ -56,6 +56,16 @@ interface StackContextValue {
   resetReminders: () => void;
   completeOnboarding: () => void;
   resetEverything: () => Promise<void>;
+  /** Replaces the synced parts of the state, e.g. with a cloud copy. */
+  replaceSynced: (next: SyncedState) => void;
+}
+
+/** The slice of state that follows a signed-in user across devices. */
+export interface SyncedState {
+  cabinet: SupplementItem[];
+  logs: DailyLog[];
+  rules: RuleSettings;
+  reminders: ReminderSettings;
 }
 
 const StackContext = createContext<StackContextValue | null>(null);
@@ -268,8 +278,22 @@ export function StackProvider({ children }: { children: ReactNode }) {
         setReminders(fresh.reminders);
         setOnboarded(false);
       },
+
+      replaceSynced: (next) => {
+        const rolled = rollover(next.cabinet, next.logs);
+        itemsRef.current = rolled.cabinet;
+        logsRef.current = rolled.logs;
+        setItems(rolled.cabinet);
+        setLogs(rolled.logs);
+        setSettings(next.rules);
+        setReminders(next.reminders);
+        void persistCabinet(rolled.cabinet);
+        void persistLogs(rolled.logs);
+        void persistRules(next.rules);
+        void persistReminders(next.reminders);
+      },
     };
-  }, [ready, items, logs, catalog, settings, reminders, onboarded, commit, mutate]);
+  }, [ready, items, logs, catalog, settings, reminders, onboarded, commit, mutate, rollover]);
 
   return <StackContext.Provider value={value}>{children}</StackContext.Provider>;
 }

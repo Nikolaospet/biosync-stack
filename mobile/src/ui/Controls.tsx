@@ -21,9 +21,9 @@ export function Toggle({ value, onChange, label, disabled }: ToggleProps) {
       disabled={disabled}
       accessibilityLabel={label}
       accessibilityRole="switch"
-      trackColor={{ false: colors.muted, true: alpha(colors.emerald, 0.55) }}
-      thumbColor={Platform.OS === "android" ? (value ? colors.emerald : "#8A93A0") : undefined}
-      ios_backgroundColor={colors.muted}
+      trackColor={{ false: Platform.OS === "android" ? colors.accent : "#E3E5EA", true: Platform.OS === "android" ? colors.primary : "#34C759" }}
+      thumbColor={Platform.OS === "android" ? (value ? "#FFFFFF" : "#7D818C") : undefined}
+      ios_backgroundColor="#E3E5EA"
     />
   );
 }

@@ -33,7 +33,7 @@ export function IconButton({
 
   const surface: ViewStyle =
     variant === "filled"
-      ? { backgroundColor: tint }
+      ? { backgroundColor: colors.primary }
       : variant === "tonal"
         ? { backgroundColor: alpha(tint, 0.15) }
         : variant === "outline"
@@ -41,7 +41,7 @@ export function IconButton({
           : {};
 
   const iconColor =
-    variant === "filled" ? colors.onAccent : variant === "tonal" ? tint : colors.mutedForeground;
+    variant === "filled" ? colors.onAccent : variant === "tonal" ? tint : colors.foreground;
 
   return (
     <Touchable

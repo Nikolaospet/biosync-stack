@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { useRouter } from "expo-router";
 import { Linking, StyleSheet, View } from "react-native";
 import {
   BellRing,
@@ -44,6 +45,7 @@ export default function RemindersScreen() {
   const { items, reminders, updateReminders, resetReminders } = useStack();
   const { permission, enable } = useNotifications();
   const toast = useToast();
+  const router = useRouter();
 
   const feed = useMemo(() => buildReminderFeed(items, reminders), [items, reminders]);
 
@@ -58,11 +60,12 @@ export default function RemindersScreen() {
 
   return (
     <>
-      <PageHeader eyebrow="Stay on schedule" title="Reminders">
-        <Text variant="caption" tone="muted">
-          Everything runs on this device — no account, no cloud, works offline.
-        </Text>
-      </PageHeader>
+      <PageHeader
+        title="Reminders"
+        subtitle="Reminders are scheduled on this phone and work offline."
+        backLabel="Today"
+        onBack={() => router.back()}
+      />
 
       <Screen>
         <Stack gap={space.lg}>

@@ -25,8 +25,8 @@ export function Card({ children, tone, glowing, padded = true, style, accessibil
       style={StyleSheet.flatten([
         styles.card,
         tint
-          ? { borderColor: alpha(tint, 0.28), backgroundColor: alpha(tint, 0.06) }
-          : { borderColor: alpha(colors.border, 0.8), backgroundColor: alpha(colors.card, 0.75) },
+          ? { borderColor: alpha(tint, 0.3), backgroundColor: colors.surface }
+          : { borderColor: colors.border, backgroundColor: colors.card },
         padded ? styles.padded : null,
         glowing && tint ? glow(tint) : elevation.card,
         style,
@@ -44,8 +44,8 @@ export function Divider({ style }: { style?: StyleProp<ViewStyle> }) {
 
 const styles = StyleSheet.create({
   card: {
-    borderRadius: radius["3xl"],
-    borderWidth: StyleSheet.hairlineWidth * 2,
+    borderRadius: radius.md,
+    borderWidth: StyleSheet.hairlineWidth,
     overflow: "hidden",
   },
   padded: { padding: space.lg },

@@ -7,6 +7,7 @@ import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
 
 import { useNotifications } from "@/notifications/use-notifications";
+import { AccountProvider } from "@/store/account";
 import { PurchasesProvider } from "@/store/purchases";
 import { StackProvider, useStack } from "@/store/stack-store";
 import { ToastProvider, colors } from "@/ui";
@@ -17,12 +18,14 @@ export default function RootLayout() {
   return (
     <GestureHandlerRootView style={styles.root}>
       <SafeAreaProvider>
-        <StatusBar style="light" />
+        <StatusBar style="dark" />
         <PurchasesProvider>
           <StackProvider>
-            <ToastProvider>
-              <AppShell />
-            </ToastProvider>
+            <AccountProvider>
+              <ToastProvider>
+                <AppShell />
+              </ToastProvider>
+            </AccountProvider>
           </StackProvider>
         </PurchasesProvider>
       </SafeAreaProvider>
@@ -53,6 +56,12 @@ function AppShell() {
     >
       <RouterStack.Screen name="(tabs)" />
       <RouterStack.Screen name="rule-settings" />
+      <RouterStack.Screen name="reminders" />
+      <RouterStack.Screen name="settings" />
+      <RouterStack.Screen
+        name="sign-in"
+        options={{ presentation: "modal", animation: "slide_from_bottom" }}
+      />
       <RouterStack.Screen
         name="scanner"
         options={{ presentation: "fullScreenModal", animation: "slide_from_bottom" }}
