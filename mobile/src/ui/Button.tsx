@@ -47,7 +47,7 @@ export function Button({
 
   const surface: ViewStyle =
     variant === "primary"
-      ? { backgroundColor: colors.emerald, ...glow(colors.emerald) }
+      ? { backgroundColor: colors.primary, ...glow(colors.primary) }
       : variant === "danger"
         ? { backgroundColor: colors.crimson }
         : variant === "secondary"

@@ -1,5 +1,5 @@
 import { Tabs } from "expo-router";
-import { Bell, CalendarCheck, Package, ShoppingCart, Sparkles } from "lucide-react-native";
+import { CalendarCheck, Package, ShoppingCart, Sparkles, UserRound } from "lucide-react-native";
 import { StyleSheet } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -16,7 +16,7 @@ export default function TabsLayout() {
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: colors.emerald,
+        tabBarActiveTintColor: colors.foreground,
         tabBarInactiveTintColor: colors.mutedForeground,
         tabBarStyle: [
           styles.bar,
@@ -45,14 +45,6 @@ export default function TabsLayout() {
         }}
       />
       <Tabs.Screen
-        name="reminders"
-        options={{
-          title: "Alerts",
-          tabBarAccessibilityLabel: "Reminders and alerts",
-          tabBarIcon: ({ color }) => <Bell size={22} color={color} strokeWidth={2} />,
-        }}
-      />
-      <Tabs.Screen
         name="insights"
         options={{
           title: "Insights",
@@ -66,6 +58,14 @@ export default function TabsLayout() {
           title: "Reorder",
           tabBarAccessibilityLabel: "Smart reorder",
           tabBarIcon: ({ color }) => <ShoppingCart size={22} color={color} strokeWidth={2} />,
+        }}
+      />
+      <Tabs.Screen
+        name="profile"
+        options={{
+          title: "Profile",
+          tabBarAccessibilityLabel: "Profile and account",
+          tabBarIcon: ({ color }) => <UserRound size={22} color={color} strokeWidth={2} />,
         }}
       />
     </Tabs>
@@ -83,7 +83,7 @@ const styles = StyleSheet.create({
   item: { paddingVertical: 0 },
   label: {
     fontSize: fontSize.micro,
-    fontWeight: "500",
+    fontWeight: "600",
     marginTop: 2,
   },
 });

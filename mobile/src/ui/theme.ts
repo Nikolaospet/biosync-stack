@@ -1,37 +1,59 @@
 import { Platform } from "react-native";
 
 /**
- * BioSync Stack design system — dark-first biohacking aesthetic.
+ * BioSync design system: Daylight Almanac.
  *
- * These tokens are the native counterpart of the web app's `styles.css`. The
- * brand colours keep their canonical hex values; the neutrals are the sRGB
- * conversions of the original oklch ramp, so both platforms render the same UI.
+ * Light, neutral grounds; the day's three dose blocks each own a sky colour;
+ * one reserved ember marks only the current block and its primary action.
+ * Token names are kept from the first design so every screen re-themes from here.
  */
 export const colors = {
-  background: "#0B0F17",
-  foreground: "#F3F6FA",
+  background: "#F6F7F9",
+  foreground: "#14161F",
 
-  surface: "#121824",
-  surfaceElevated: "#1B212B",
-  card: "#121824",
+  surface: "#FFFFFF",
+  surfaceElevated: "#FFFFFF",
+  card: "#FFFFFF",
 
-  emerald: "#10B981",
-  cyan: "#06B6D4",
-  amber: "#F59E0B",
-  crimson: "#EF4444",
+  /** Semantic tones (names kept for compatibility). */
+  emerald: "#157A55",
+  cyan: "#2F5470",
+  amber: "#9A5B00",
+  crimson: "#C62828",
 
-  primary: "#10B981",
-  primaryForeground: "#0B0F17",
+  /** Primary actions are ink; ember is reserved for the current block. */
+  primary: "#14161F",
+  primaryForeground: "#FFFFFF",
+  ember: "#C9461F",
+  sun: "#E8552D",
 
-  muted: "#202630",
-  mutedForeground: "#9199A5",
-  accent: "#222C37",
-  border: "#282E38",
+  muted: "#EEF0F3",
+  mutedForeground: "#5E6270",
+  accent: "#E6E8EC",
+  border: "#E3E5EA",
 
-  /** Reserved for text on a coloured (emerald/crimson) fill. */
-  onAccent: "#0B0F17",
-  overlay: "rgba(11, 15, 23, 0.88)",
+  onAccent: "#FFFFFF",
+  overlay: "rgba(20, 22, 31, 0.4)",
 } as const;
+
+/** The sky behind each dose block, with the ink and secondary text it carries. */
+export const sky = {
+  morning: { ground: "#FFE2C2", ink: "#3D2614", soft: "#7A4A22", line: "#C79A73", now: "#A83A17" },
+  afternoon: { ground: "#D7E8F4", ink: "#142F44", soft: "#2F5470", line: "#8FB0C8", now: "#A83A17" },
+  evening: { ground: "#22264F", ink: "#F3F1FA", soft: "#B9BCE0", line: "#5D62A0", now: "#FF8A5C" },
+} as const;
+
+/** Stable per-supplement colour codes; the same item keeps its colour on every screen. */
+const CODES = [
+  "#7C5CFF", "#E0A100", "#1F9D8B", "#3B82F6", "#E25C7A", "#4F9D3A",
+  "#C08BFF", "#F2785C", "#B87333", "#64748B", "#1E5AA8", "#06B6D4",
+] as const;
+
+export function codeColor(id: string): string {
+  let h = 0;
+  for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0;
+  return CODES[h % CODES.length]!;
+}
 
 export type ToneName = "emerald" | "cyan" | "amber" | "crimson";
 
@@ -84,12 +106,12 @@ export const radius = {
  */
 export const fontSize = {
   micro: 11,
-  caption: 12,
-  body: 13,
-  bodyLg: 14,
-  title: 16,
-  headline: 20,
-  display: 28,
+  caption: 13,
+  body: 15,
+  bodyLg: 17,
+  title: 17,
+  headline: 22,
+  display: 34,
 } as const;
 
 export const fontWeight = {
@@ -103,29 +125,20 @@ export const fontWeight = {
 export const HIT_SLOP = { top: 8, bottom: 8, left: 8, right: 8 } as const;
 export const MIN_TOUCH = Platform.OS === "android" ? 48 : 44;
 
-/** Coloured glow used on primary CTAs and highlight cards. */
-export function glow(color: string) {
-  return Platform.select({
-    ios: {
-      shadowColor: color,
-      shadowOpacity: 0.45,
-      shadowRadius: 16,
-      shadowOffset: { width: 0, height: 8 },
-    },
-    android: { elevation: 8, shadowColor: color },
-    default: {},
-  });
+/** Kept for API compatibility; the light world uses hairlines, not glows. */
+export function glow(_color: string) {
+  return {};
 }
 
 export const elevation = {
   card: Platform.select({
     ios: {
-      shadowColor: "#000000",
-      shadowOpacity: 0.35,
-      shadowRadius: 12,
-      shadowOffset: { width: 0, height: 6 },
+      shadowColor: "#14161F",
+      shadowOpacity: 0.06,
+      shadowRadius: 8,
+      shadowOffset: { width: 0, height: 2 },
     },
-    android: { elevation: 3 },
+    android: {},
     default: {},
   }),
 } as const;

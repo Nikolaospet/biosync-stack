@@ -24,9 +24,9 @@ const variantStyle: Record<TextVariant, TextStyle> = {
   caption: { fontSize: fontSize.caption, fontWeight: fontWeight.regular },
   micro: { fontSize: fontSize.micro, fontWeight: fontWeight.medium },
   eyebrow: {
-    fontSize: fontSize.micro,
+    fontSize: fontSize.caption - 1,
     fontWeight: fontWeight.semibold,
-    letterSpacing: 1.6,
+    letterSpacing: 0.4,
     textTransform: "uppercase",
   },
 };

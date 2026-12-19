@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { useRouter } from "expo-router";
 import { ScrollView, StyleSheet, View } from "react-native";
-import { Barcode, Minus, Package, Pill, Plus, RefreshCw, Trash2 } from "lucide-react-native";
+import { Barcode, Minus, Package, Plus, RefreshCw, Trash2 } from "lucide-react-native";
 
 import { AddSupplementSheet } from "@/features/AddSupplementSheet";
 import {
@@ -27,6 +27,7 @@ import {
   Text,
   Touchable,
   alpha,
+  codeColor,
   colors,
   MIN_TOUCH,
   radius,
@@ -98,14 +99,14 @@ export default function CabinetScreen() {
                   style={[
                     styles.filterChip,
                     active
-                      ? { backgroundColor: alpha(colors.emerald, 0.16) }
-                      : { backgroundColor: colors.muted },
+                      ? { backgroundColor: colors.primary }
+                      : { backgroundColor: colors.surface, borderWidth: 1, borderColor: "#D5D8DE" },
                   ]}
                 >
                   <Text
                     variant="micro"
                     weight="semibold"
-                    tone={active ? "emerald" : "muted"}
+                    tone={active ? "onAccent" : "default"}
                   >
                     {f === "all" ? "All" : categoryLabels[f]}
                   </Text>
@@ -216,9 +217,7 @@ function CabinetCard({
   return (
     <Card>
       <Row gap={space.md} align="flex-start">
-        <View style={styles.icon}>
-          <Pill size={20} color={colors.emerald} strokeWidth={2} />
-        </View>
+        <View style={[styles.code, { backgroundColor: codeColor(item.id) }]} />
         <View style={styles.cardCopy}>
           <Text variant="body" weight="semibold" numberOfLines={2}>
             {item.name}
@@ -298,14 +297,7 @@ const styles = StyleSheet.create({
   scanCopy: { marginTop: space.xs },
   scanCta: { marginTop: space.md },
 
-  icon: {
-    width: 44,
-    height: 44,
-    borderRadius: radius.lg,
-    alignItems: "center",
-    justifyContent: "center",
-    backgroundColor: alpha(colors.emerald, 0.14),
-  },
+  code: { width: 22, height: 10, borderRadius: 5, marginTop: 6 },
   cardCopy: { flex: 1, gap: 2 },
 
   supply: { marginTop: space.md, gap: space.xs },

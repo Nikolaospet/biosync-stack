@@ -241,9 +241,9 @@ export const categoryLabels: Record<Category, string> = {
 };
 
 export const timeBlocks: { key: TimeOfDay; label: string; window: string }[] = [
-  { key: "morning", label: "Morning Protocol", window: "07:00 – 09:00" },
+  { key: "morning", label: "Morning", window: "07:00 – 09:00" },
   { key: "afternoon", label: "Afternoon", window: "12:00 – 14:00" },
-  { key: "evening", label: "Evening / Pre-Bed", window: "21:00 – 22:30" },
+  { key: "evening", label: "Pre-bed", window: "21:00 – 22:30" },
 ];
 
 export function daysUntil(isoDate: string) {
