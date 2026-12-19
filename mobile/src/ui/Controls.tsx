@@ -3,7 +3,7 @@ import { Platform, StyleSheet, Switch as RNSwitch, View } from "react-native";
 
 import { Touchable } from "./Pressable";
 import { Text } from "./Text";
-import { alpha, colors, MIN_TOUCH, radius, space } from "./theme";
+import { alpha, colors, elevation, MIN_TOUCH, radius, space } from "./theme";
 
 export interface ToggleProps {
   value: boolean;
@@ -102,14 +102,14 @@ export function Segmented<T extends string>({
             style={StyleSheet.flatten([
               styles.segment,
               active
-                ? { backgroundColor: alpha(tint, 0.16), borderColor: alpha(tint, 0.45) }
-                : { backgroundColor: colors.muted, borderColor: "transparent" },
+                ? { backgroundColor: colors.surface, borderColor: colors.border, ...elevation.card }
+                : { backgroundColor: "transparent", borderColor: "transparent" },
             ])}
           >
             <Text
-              variant="micro"
+              variant="body"
               weight="semibold"
-              tone={active ? tone : "muted"}
+              tone={active ? "default" : "muted"}
               numberOfLines={1}
               center
             >
@@ -154,13 +154,16 @@ const styles = StyleSheet.create({
   },
   segmented: {
     flexDirection: "row",
-    gap: space.sm,
+    gap: 2,
+    padding: 2,
+    borderRadius: radius.md,
+    backgroundColor: colors.accent,
   },
   segment: {
     flex: 1,
     minHeight: MIN_TOUCH,
     borderWidth: 1,
-    borderRadius: radius.lg,
+    borderRadius: radius.sm - 2,
     alignItems: "center",
     justifyContent: "center",
     paddingHorizontal: space.xs,

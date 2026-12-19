@@ -28,6 +28,7 @@ Used several times a day in short bursts: morning, afternoon and pre-bed dose bl
 
 - Tabs: Today, Cabinet, Insights, Reorder, Profile. Pushed: Reminders, Settings, rule settings (Pro). Modals: sign in, paywall, barcode scanner (Pro).
 - Monetization through RevenueCat, entitlement `pro`; gates defined only in `mobile/src/store/entitlements.ts`. Free: 8 supplements, 1 insight card. Pro: unlimited cabinet, all insights, rule tuning, barcode/expiry scanning. Every new install gets a 7-day Pro trial (`mobile/src/domain/trial.ts`).
+- Library: a supplement lexicon and short guides, bundled offline in `mobile/src/content/`. Every figure cites its source (NIH ODS and NCCIH fact sheets, FDA, peer-reviewed papers) and carries an evidence level; content is written in our own words and reviewed by date.
 - Data is offline-first in AsyncStorage (`mobile/src/store/persistence.ts`).
 - **Decided:** optional user accounts with cloud sync on Supabase (email and password first; one `user_state` row per user, last write wins; schema in `mobile/supabase/migrations/`). Signed out, or with no Supabase keys, the app works fully offline. **Open:** the Supabase project itself (the Alke Labs org is at its free-project limit) and Apple/Google sign-in.
 - Expo SDK 58. Expo Go lacks purchases and Android notifications; those need a development build.

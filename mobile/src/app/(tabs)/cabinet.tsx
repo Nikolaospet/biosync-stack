@@ -3,6 +3,7 @@ import { useRouter } from "expo-router";
 import { ScrollView, StyleSheet, View } from "react-native";
 import { Barcode, Minus, Package, Plus, RefreshCw, Trash2 } from "lucide-react-native";
 
+import { entriesFor } from "@/content/lexicon";
 import { AddSupplementSheet } from "@/features/AddSupplementSheet";
 import {
   categoryLabels,
@@ -212,6 +213,8 @@ function CabinetCard({
   onAdjust: (delta: number) => void;
 }) {
   const exp = expirationLabel(item);
+  const router = useRouter();
+  const about = entriesFor(item.name)[0];
   const percent = item.totalPills > 0 ? Math.round((item.remainingPills / item.totalPills) * 100) : 0;
 
   return (
@@ -225,6 +228,19 @@ function CabinetCard({
           <Text variant="micro" tone="muted" numberOfLines={1}>
             {item.brand} · {categoryLabels[item.category]}
           </Text>
+          {about ? (
+            <Touchable
+              onPress={() => router.push({ pathname: "/lexicon/[id]", params: { id: about.id } })}
+              haptic="none"
+              accessibilityRole="link"
+              accessibilityLabel={`About ${about.name}`}
+              style={styles.aboutLink}
+            >
+              <Text variant="caption" weight="semibold" style={styles.aboutText}>
+                About {about.name}
+              </Text>
+            </Touchable>
+          ) : null}
         </View>
         <Badge label={exp.text} tone={exp.tone} />
       </Row>
@@ -298,6 +314,8 @@ const styles = StyleSheet.create({
   scanCta: { marginTop: space.md },
 
   code: { width: 22, height: 10, borderRadius: 5, marginTop: 6 },
+  aboutLink: { alignSelf: "flex-start", minHeight: 32, justifyContent: "center" },
+  aboutText: { textDecorationLine: "underline" },
   cardCopy: { flex: 1, gap: 2 },
 
   supply: { marginTop: space.md, gap: space.xs },
