@@ -1,6 +1,6 @@
 # BioSync Stack — mobile
 
-Expo (SDK 57) React Native app: an offline-first supplement cabinet with dose
+Expo (SDK 58) React Native app: an offline-first supplement cabinet with dose
 tracking, an on-device interaction rules engine, local reminders, barcode
 scanning and affiliate reorder.
 
@@ -14,7 +14,10 @@ of the web `src/lib` and `src/utils` modules.
 src/
   app/                  expo-router routes (file-based)
     _layout.tsx         providers, splash, notification scheduling
-    (tabs)/             Today · Cabinet · Alerts · Insights · Reorder
+    (tabs)/             Today · Cabinet · Insights · Reorder · Profile
+    sign-in.tsx         optional account: sign in, sign up, reset
+    settings.tsx        dose times, notifications, account and data
+    reminders.tsx       reminder schedule
     rule-settings.tsx   rules-engine thresholds (Pro)
     scanner.tsx         full-screen barcode scanner (Pro)
     paywall.tsx         RevenueCat paywall (modal)
@@ -26,6 +29,8 @@ src/
   store/
     persistence.ts      AsyncStorage repository (replaces Dexie/IndexedDB)
     stack-store.tsx     app state, day rollover, mutations
+    supabase.ts         Supabase client, or null when keys are not set
+    account.tsx         optional account + cloud sync
     purchases.tsx       RevenueCat client + entitlement state
     entitlements.ts     what Free gets, what Pro unlocks
   notifications/        expo-notifications scheduling + permission flow
@@ -33,15 +38,17 @@ src/
   features/             composed, non-route components
 ```
 
-**Everything stays on the device.** There is no backend, no account and no
-analytics. The only outbound requests are the ones the user triggers: opening a
-merchant page and talking to the store when they buy Pro.
+**Local-first, with optional accounts.** Data lives on the device and the app
+works fully without signing in. With Supabase keys configured, people can create
+an account to back up and sync their cabinet, dose history, rule settings and
+reminders; the last write wins. Without keys, accounts stay switched off. There
+is no analytics.
 
 ## Running it
 
 ```sh
 npm install
-cp .env.example .env      # fill in RevenueCat keys (optional for UI work)
+cp .env.example .env      # RevenueCat and Supabase keys, both optional for UI work
 npm start
 ```
 
